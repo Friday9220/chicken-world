@@ -19,6 +19,10 @@ window.CW_CONFIG = {
     5: [10, 20],
     6: [12, 20]
   },
+  // Ekstra lukkedage (ferie, helligdage m.m.) som 'ÅÅÅÅ-MM-DD'. Siden viser lukket, og der kan
+  // ikke bestilles til de dage. Slet datoen igen bagefter (gamle datoer gør ingen skade).
+  closedDates: ['2026-12-12'],
+
   // Onlinebestilling lukker så mange minutter før lukketid
   lastOrderMinutes: 15,
   // Hvor lang tid køkkenet ca. skal bruge
