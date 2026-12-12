@@ -102,7 +102,8 @@
   }
 
   // ---------- Åbningstider ----------
-  function hoursOn(d) { return HOURS[d.getDay()] || null; }
+  function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function hoursOn(d) { return (CFG.closedDates || []).indexOf(dayKey(d)) !== -1 ? null : (HOURS[d.getDay()] || null); }
   function isLunch(d, mins) {
     return LUNCH.days.indexOf(d.getDay()) !== -1 && mins >= LUNCH.from * 60 && mins < LUNCH.to * 60;
   }
