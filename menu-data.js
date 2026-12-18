@@ -221,12 +221,12 @@ window.CW_MENU_EXTRAS = [
 
 // Står i pop-up'en, når man bestiller en menu
 window.CW_MENU_INFO = 'Menuen er med pommes frites og sodavand.';
-// Dagens tilbud: nedsatte priser på én bestemt dag (dansk dato 'ÅÅÅÅ-MM-DD').
-// Den dag vises den gamle pris streget over og tilbudsprisen bruges i kurven.
-// Dagen efter er normalprisen automatisk tilbage. Hele kroner (databasen gemmer kun hele kr).
+// Tilbud: nedsatte priser på bestemte dage (danske datoer 'ÅÅÅÅ-MM-DD').
+// De dage vises den gamle pris streget over og tilbudsprisen bruges i kurven.
+// Dagen efter sidste dato er normalprisen automatisk tilbage. Hele kroner (databasen gemmer kun hele kr).
 window.CW_OFFER = {
-  date: '2026-12-18',
-  label: '-15 % kun i dag',
+  dates: ['2026-12-18', '2026-12-19', '2026-12-20'],
+  label: '-15 % weekendtilbud',
   prices: {
     'kylling|½ kylling fra ovnen': 93,
     'kylling|Hel kylling': 109,
