@@ -13,6 +13,7 @@
   var PREP = CFG.prepMinutes || 20;
   var STORE_KEY = 'cw-kurv2'; // nyt navn, når retternes valg ændres (gamle kurve passer ikke længere)
   var ONLINE = !!(CFG.supabaseUrl && CFG.supabaseKey); // ellers: kunden ringer bestillingen ind
+  var OFFER = window.CW_OFFER || {};
   var DAYS = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -26,8 +27,14 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // ---------- Byg menuen ----------
+  // Dagens tilbud gælder kun på den angivne dato (efter dansk tid)
+  var todayDK = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
+  var offerOn = !!(OFFER.date && OFFER.prices && OFFER.date === todayDK);
+  function offerOf(sec, item) { return offerOn && typeof item[3] === 'number' ? OFFER.prices[sec.id + '|' + item[1]] : undefined; }
   function pricesOf(sec, item) {
     var p = item[3];
+    var offer = offerOf(sec, item);
+    if (offer != null) return [{ label: '', price: offer, old: p }];
     if (typeof p === 'number') return [{ label: '', price: p }];
     var labels = item[5] || sec.sizes || []; // en ret kan have egne prisnavne, fx ['Pizza', '+ sodavand']
     return p.map(function (v, i) { return { label: labels[i] || '', price: v }; })
@@ -66,6 +73,7 @@
       (sec.note ? '<p>' + esc(sec.note) + '</p>' : '') + '</div><ul class="dishes">';
     sec.items.forEach(function (item, i) {
       var nr = item[0], name = item[1], desc = item[2], tag = item[4];
+      if (offerOf(sec, item) != null) tag = OFFER.label || 'Tilbud';
       var search = (nr + ' ' + name + ' ' + desc + ' ' + sec.title).toLowerCase();
       html += '<li class="dish' + (nr ? '' : ' dish--plain') + '" data-search="' + esc(search) + '">' +
         '<span class="dish__nr">' + esc(nr) + '</span>' +
@@ -89,7 +97,8 @@
         };
         html += '<button class="price' + (p.menu ? ' price--menu' : '') + '" type="button" data-key="' + esc(key) + '" aria-label="Læg ' +
           esc(name + (p.label ? ' ' + p.label : '')) + ' i kurven, ' + p.price + ' kr">' +
-          (p.label ? '<small>' + esc(p.label) + '</small>' : '') + kr(p.price) + '</button>';
+          (p.label ? '<small>' + esc(p.label) + '</small>' : '') +
+          (p.old != null ? '<s class="price__old">' + kr(p.old) + '</s>' : '') + kr(p.price) + '</button>';
       });
       html += '</div></li>';
     });

@@ -86,6 +86,8 @@
   transition: background .15s, color .15s, transform .15s;
   font-variant-numeric: tabular-nums;
 }
+.price__old { font-weight: 500; opacity: .6; }
+.price:has(.price__old) { border-color: var(--orange); }
 .price small { font-weight: 500; opacity: .7; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .price::after {
   content: "+"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
