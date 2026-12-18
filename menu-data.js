@@ -162,3 +162,17 @@ window.CW_MENU = [
     ]
   }
 ];
+
+// Dagens tilbud: nedsatte priser på én bestemt dag (dansk dato 'ÅÅÅÅ-MM-DD').
+// Den dag vises den gamle pris streget over og tilbudsprisen bruges i kurven.
+// Dagen efter er normalprisen automatisk tilbage. Hele kroner (databasen gemmer kun hele kr).
+window.CW_OFFER = {
+  date: '2026-12-18',
+  label: '-15 % kun i dag',
+  prices: {
+    'kylling|½ kylling fra ovnen': 93,
+    'kylling|Hel kylling': 109,
+    'kylling|2 personers menu': 229,
+    'kylling|Familiemenu': 379
+  }
+};
