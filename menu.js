@@ -27,9 +27,10 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // ---------- Byg menuen ----------
-  // Dagens tilbud gælder kun på den angivne dato (efter dansk tid)
+  // Tilbuddet gælder kun på de angivne datoer (efter dansk tid)
   var todayDK = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
-  var offerOn = !!(OFFER.date && OFFER.prices && OFFER.date === todayDK);
+  var offerDates = OFFER.dates || (OFFER.date ? [OFFER.date] : []);
+  var offerOn = !!(OFFER.prices && offerDates.indexOf(todayDK) !== -1);
   function offerOf(sec, item) { return offerOn && typeof item[3] === 'number' ? OFFER.prices[sec.id + '|' + item[1]] : undefined; }
   function pricesOf(sec, item) {
     var p = item[3];
