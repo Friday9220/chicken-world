@@ -22,7 +22,13 @@ window.CW_CONFIG = {
   // Særlige åbningstider på enkelte datoer ("ÅÅÅÅ-MM-DD": [fra, til] eller null = lukket). Går forud for "hours".
   specialHours: {
     '2026-11-08': [16, 20], // søndag 8. november: åbent for bestilling kl. 16–20
-    '2026-11-15': [16, 20] // søndag 15. november: åbent kl. 16–20
+    '2026-11-15': [16, 20], // søndag 15. november: åbent kl. 16–20
+    // Jul og nytår
+    '2026-12-23': [10, 20], // onsdag 23. december: åbent
+    '2026-12-24': null,     // juleaften: lukket
+    '2026-12-30': null,     // onsdag 30. december: lukket
+    '2026-12-31': null,     // nytårsaften: lukket
+    '2027-01-01': [10, 21]  // nytårsdag: åbent 10–21
   },
   // Onlinebestilling lukker så mange minutter før lukketid
   lastOrderMinutes: 15,
