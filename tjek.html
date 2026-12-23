@@ -207,7 +207,9 @@
     add(delOk ? 'ok' : 'warn', 'Levering ' + (D.from != null || D.to != null ? 'kl. ' + delFrom + '–' + delTo : 'i hele åbningstiden') + ', ' + D.fee + ' kr, gratis fra ' + D.freeFrom + ' kr, + ' + D.perKm + ' kr/km over ' + D.baseKm + ' km (ud og hjem), max ' + D.km + ' km',
       delOk ? 'Afhentning og levering kan bestilles til i dag eller i morgen. Ca. ' + D.minutes + ' min.' : 'Leveringstiden ligger uden for åbningstiden nogle dage.');
     add('ok', 'Frokosttilbud kl. ' + L.from + '–' + L.to, 'Dage: ' + (L.days || []).map(function (d) { return days[d]; }).join(', '));
-    var now = new Date(), h = H[now.getDay()], m = now.getHours() * 60 + now.getMinutes();
+    var now = new Date(), m = now.getHours() * 60 + now.getMinutes();
+    var key = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var h = (CFG.closedDates || []).indexOf(key) !== -1 ? null : ((CFG.specialHours || {})[key] || H[now.getDay()]);
     var open = h && m >= h[0] * 60 && m < h[1] * 60;
     var delNow = open && m >= delFrom * 60 && m + (D.minutes || 45) <= Math.min(delTo, h[1]) * 60 - (CFG.lastOrderMinutes || 0);
     add('info', 'Lige nu (' + now.toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' }) + '): ' + (open ? 'åbent' : 'lukket') + ', levering ' + (delNow ? 'kan bestilles' : 'kan ikke bestilles'));

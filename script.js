@@ -12,7 +12,7 @@
     var CLOSED = CFG.closedDates || [];
     var hoursOn = function (d) {
       var k = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-      return CLOSED.indexOf(k) !== -1 ? null : HOURS[d.getDay()];
+      return CLOSED.indexOf(k) !== -1 ? null : ((CFG.specialHours || {})[k] || HOURS[d.getDay()]);
     };
     var now = new Date(), mins = now.getHours() * 60 + now.getMinutes(), h = hoursOn(now);
     var t = function (hr) { return (hr < 10 ? '0' : '') + hr + '.00'; };

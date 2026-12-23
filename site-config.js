@@ -21,7 +21,9 @@ window.CW_CONFIG = {
   },
   // Ekstra lukkedage (ferie, helligdage m.m.) som 'ÅÅÅÅ-MM-DD'. Siden viser lukket, og der kan
   // ikke bestilles til de dage. Slet datoen igen bagefter (gamle datoer gør ingen skade).
-  closedDates: ['2026-12-24'],
+  closedDates: ['2026-12-24', '2026-12-30', '2026-12-31'],
+  // Særlige åbningstider for enkelte datoer, som 'ÅÅÅÅ-MM-DD': [fra, til]. Gælder i stedet for ugedagens tider.
+  specialHours: { '2026-12-27': [15, 20], '2027-01-01': [10, 21] },
 
   // Onlinebestilling lukker så mange minutter før lukketid
   lastOrderMinutes: 15,
