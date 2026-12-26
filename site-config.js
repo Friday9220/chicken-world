@@ -26,7 +26,6 @@ window.CW_CONFIG = {
     // Jul og nytår
     '2026-12-23': [10, 20], // onsdag 23. december: åbent
     '2026-12-24': null,     // juleaften: lukket
-    '2026-12-26': null,     // 2. juledag (lørdag 26. december): lukket
     '2026-12-30': null,     // onsdag 30. december: lukket
     '2026-12-31': null,     // nytårsaften: lukket
     '2027-01-01': [10, 21]  // nytårsdag: åbent 10–21
