@@ -23,6 +23,11 @@ window.CW_CONFIG = {
   // ikke bestilles til de dage. Slet datoen igen bagefter (gamle datoer gør ingen skade).
   closedDates: ['2026-12-24'],
 
+  // Onlinebestilling åbner først kl. orderFrom (hel time), selv om butikken og siden er åben fra 10.
+  // Før det kan man se menuen, men ikke bestille. Alle tider til afhentning og levering ligger fra kl. orderFrom.
+  // Sæt til null for at kunne bestille i hele åbningstiden igen.
+  orderFrom: 16,
+
   // Onlinebestilling lukker så mange minutter før lukketid
   lastOrderMinutes: 15,
   // Hvor lang tid køkkenet ca. skal bruge
@@ -31,7 +36,7 @@ window.CW_CONFIG = {
   // Frokosttilbud kan kun bestilles i dette tidsrum (mandag–fredag)
   lunch: { days: [1, 2, 3, 4, 5], from: 10, to: 16 },
 
-  // Levering kan bestilles i hele åbningstiden (dog senest lastOrderMinutes før lukketid).
+  // Levering kan bestilles fra orderFrom til lukketid (dog senest lastOrderMinutes før lukketid).
   // Levering: fee kr under freeFrom kr (gratis fra freeFrom). Over baseKm km fra butikken lægges perKm kr
   // på for hver km ud over baseKm – talt både ud og hjem. km = længste afstand vi leverer til.
   delivery: { fee: 49, freeFrom: 249, baseKm: 5, perKm: 5, roundTrip: true, km: 8, minutes: 45 }
