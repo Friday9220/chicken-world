@@ -7,6 +7,7 @@
   var LUNCH = CFG.lunch || { days: [], from: 0, to: 0 };
   var LAST = CFG.lastOrderMinutes || 15;
   var PREP = CFG.prepMinutes || 20;
+  var ORDER_FROM = CFG.orderFrom != null ? CFG.orderFrom * 60 : 0; // onlinebestilling åbner (minutter efter midnat)
   var STORE_KEY = 'cw-kurv';
   var ONLINE = !!(CFG.supabaseUrl && CFG.supabaseKey); // ellers: kunden ringer bestillingen ind
   var OFFER = window.CW_OFFER || {};
@@ -318,19 +319,20 @@
     var del = isDelivery();
     var lunchOnly = hasLunch();
     function windowFor(h) {
-      var from = h[0] * 60, to = h[1] * 60 - LAST;
+      var from = Math.max(h[0] * 60, ORDER_FROM), to = h[1] * 60 - LAST;
       if (del && DEL.from != null) from = Math.max(from, DEL.from * 60);
       if (del && DEL.to != null) to = Math.min(to, DEL.to * 60);
       return [from, to];
     }
     slotDays = [];
-    for (var i = 0; i < DAYS_AHEAD; i++) {
+    var notYet = mins < ORDER_FROM; // onlinebestillingen er ikke åbnet endnu i dag
+    for (var i = 0; i < DAYS_AHEAD && !notYet; i++) {
       var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
       var h = hoursOn(d); if (!h) continue;
       var w = windowFor(h), slots = [];
       if (i === 0) {
         var lead = del ? (DEL.minutes || 45) : PREP;
-        if (mins >= w[0] - lead && mins + lead <= w[1] && mins >= h[0] * 60 && (!lunchOnly || isLunch(d, mins + lead))) {
+        if (mins >= w[0] - lead && mins + lead <= w[1] && mins >= Math.max(h[0] * 60, ORDER_FROM) && (!lunchOnly || isLunch(d, mins + lead))) {
           slots.push(['asap', 'Hurtigst muligt (ca. ' + lead + ' min)']);
         }
         for (var m = Math.max(Math.ceil((w[0] + lead) / 15) * 15, Math.ceil((mins + lead + 10) / 15) * 15); m <= w[1]; m += 15) {
@@ -355,15 +357,18 @@
     if (keepDate && slotDays.some(function (x) { return x.key === keepDate; })) dsel.value = keepDate;
     fillSlots(keepTime);
     var hint = '';
-    if (del && slotDays.length) {
+    if (notYet) {
+      hint = 'Du kan bestille online fra kl. ' + fmt(ORDER_FROM) + ' til lukketid. Kig gerne i menuen så længe.';
+    } else if (del && slotDays.length) {
       hint = slotDays[0].label === 'i dag'
-        ? 'Vi leverer i hele åbningstiden.'
+        ? (ORDER_FROM ? 'Vi leverer fra kl. ' + fmt(ORDER_FROM) + ' til lukketid.' : 'Vi leverer i hele åbningstiden.')
         : (hoursOn(now) ? 'Vi kan ikke nå at levere mere i dag' : 'Vi har lukket i dag') + ', men du kan bestille nu til i morgen.';
     }
     $('delclosed').hidden = !hint;
     $('delclosed').textContent = hint;
     $('lunchhint').hidden = !lunchOnly;
   }
+  function notYetNow() { var n = new Date(); return n.getHours() * 60 + n.getMinutes() < ORDER_FROM; }
   function chosenDay() {
     var k = $('o-date').value;
     return slotDays.filter(function (x) { return x.key === k; })[0] || null;
@@ -402,7 +407,8 @@
     else if (del && dist.state === 'fail') { problem = 'Vi kunne ikke finde adressen. Tjek vejnavn, husnummer og postnummer, eller ring på ' + CFG.phone + '.'; focus = 'o-street'; }
     else if (del && !(document.querySelector('input[name=pay]:checked') || {}).value) { problem = 'Vælg, om du vil betale med MobilePay eller kontant ved levering.'; focus = null; }
     else if (!$('o-time').value) {
-      problem = del ? 'Der er ingen ledige leveringstider lige nu. Ring til os på ' + CFG.phone + '.'
+      problem = notYetNow() ? 'Du kan bestille online fra kl. ' + fmt(ORDER_FROM) + '.'
+              : del ? 'Der er ingen ledige leveringstider lige nu. Ring til os på ' + CFG.phone + '.'
                     : 'Der er ingen ledige tider lige nu. Ring til os på ' + CFG.phone + '.';
     }
     if (problem) {
